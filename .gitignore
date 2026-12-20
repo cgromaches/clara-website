@@ -42,3 +42,6 @@ DESIGN_BRIEF.md
 # Stray local notes
 *.local.md
 diagnostico*.md
+
+# Brainstorming session mockups
+.superpowers/
