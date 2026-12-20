@@ -16,6 +16,9 @@ export type ProjectLink = {
   kind: LinkKind;
 };
 
+// A credited organisation, optionally linked to its own site.
+export type Credit = string | { name: string; href: string };
+
 export type ProjectCta = {
   label: string;
   href: string;
@@ -40,7 +43,13 @@ export type Project = {
   // consultancy sheet whose individual projects live in the Archive).
   heroOnly?: boolean;
   body: string;
-  partners?: string[];
+  // Long-form page copy, one paragraph per blank-line-separated block.
+  // Rendered only on the project page; `body` stays the short card summary.
+  detail?: string;
+  // Labelled meta rows shown under the title, Komma-style credits block.
+  meta?: { label: string; items: { text: string; href?: string }[] }[];
+  commissionedBy?: Credit;
+  partners?: Credit[];
   links?: ProjectLink[];
   cta?: ProjectCta;
   video?: ProjectVideo;
@@ -60,6 +69,32 @@ export function getProjectGallery(slug: string): string[] {
       .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
       .sort()
       .map((f) => `/projects/${slug}/${f}`);
+  } catch {
+    return [];
+  }
+}
+
+export type ProjectLogo = { src: string; name: string };
+
+// Credit logos live in public/logos/<slug>/, kept out of public/projects/<slug>/
+// so the gallery scan never picks them up. Numeric filename prefixes set the
+// order (01-ethereum-foundation.svg), and the rest of the filename becomes the
+// alt text. The row renders only for files that are actually on disk.
+export function getProjectLogos(slug: string): ProjectLogo[] {
+  const dir = path.join(process.cwd(), "public", "logos", slug);
+  try {
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return [];
+    return fs
+      .readdirSync(dir)
+      .filter((f) => /\.(svg|png|webp)$/i.test(f))
+      .sort()
+      .map((f) => ({
+        src: `/logos/${slug}/${f}`,
+        name: f
+          .replace(/\.[^.]+$/, "")
+          .replace(/^\d+[-_]/, "")
+          .replace(/[-_]+/g, " "),
+      }));
   } catch {
     return [];
   }
@@ -117,17 +152,166 @@ export const projects: Project[] = [
   },
   {
     slug: "tourism-housing",
-    title: "Tourism × Housing",
-    year: "looking for partners",
-    place: "Catalonia",
+    title: "Tourism-to-Housing Bond",
+    year: "active",
+    place: "Barcelona",
     register: "system-design",
-    body: "A Komma pilot exploring how tourism revenue can support permanently affordable housing, before displacement begins. Patient capital, ongoing tourism-aligned contributions, auditable outcomes and locally accountable governance. Starting in Catalonia, looking for partners across municipalities, housing co-ops, tourism operators and ethical finance.",
+    body: "A bond that moves tourism revenue into housing bought permanently out of the market. Operators and savers subscribe into a pool that stands funded before a building comes up, a cooperative draws on it to buy inside the window the law gives it, and the subscriber gets principal, coupon and a verified count of the homes delivered. Working prototype, looking for partners in Barcelona.",
+    detail: `A bond that tourism businesses, foundations and savers can buy, issued as a participatory title under Catalan cooperative law and accumulating into a pool that stands funded before any particular building comes up, to fund social housing for locals. Subscribers get their principal back with interest, and a certificate counting the homes it secured.
+
+## The problem
+
+Barcelona is 102 square kilometres holding around 1.6 million people, bounded by the sea, Collserola and two rivers, so the housing stock that exists now is close to the stock the city will ever have, and the variables left are who owns it and on what terms. Between 2013 and 2023 rents in the metropolitan area rose by 66.7% while household income rose by 28.1%, and social housing sits between 1.5 and 2% of the stock against figures an order of magnitude higher in comparable European cities.
+
+The budget set against that is 239.1 million euros for housing in 2026, of which 20 million is allocated to pre-emption and retraction, while direct tourism in the city moves €10.4 billion a year and four Gaudí sites between them turn over more than €265 million. The capital needed to buy a building before the speculative market does is the one thing non-profit housing in Barcelona cannot reach in time.
+
+Tourism does pay a tax on every night stayed, and since the reform of March 2026 a share of it is earmarked for housing policy. It arrives as policy, across the whole of Catalonia, on a budget cycle, and never as capital in a cooperative's hands in the fortnight that cooperative needs it.
+
+:: €239.1m | Barcelona housing budget, 2026
+
+:: €10.4bn | direct tourism revenue, per year
+
+:: €265m | annual turnover, four Gaudí sites
+
+## The windows
+
+Catalan law creates windows in which a building can be bought by the people who already live in it, or by a cooperative or social provider acting with them. Each one opens for a fixed period and then closes, and getting through it takes three things at the same time, a community organised enough to decide, a legal structure able to hold the property, and the capital to pay before the building reaches the open market. The organising is usually the part that already exists.
+
+A sale triggers the right of first refusal, dret de tanteig i retracte (the right of first refusal and retraction), held by the administration and extended by the Barcelona ordinance of December 2025, which declared the whole municipal territory a pre-emption area and ceded the right to buy entire buildings to social entities. The holder has two months to answer and silence counts as waiver. The city has acquired around 1,600 homes this way, 329 of them through pre-emption. About 10,000 tourist-flat licences end in November 2028 and the council has said it will not renew them. Across Catalonia 43,077 protected homes lose their qualification by 2030 and pass to the open market. Two more windows open without the law doing anything, since the Sindicat de Llogateres counts 73 buildings with organised tenants, 39 of them in Barcelona, where a landlord can be worn down into selling to the tenants organised against him, and since a fund rotating out of residential reaches the end of its holding period.
+
+The law gives two months. Forming a cooperative, agreeing a price, checking the title and raising several million euros takes considerably longer than two months, so the money has to be standing before the notice arrives.
+
+## The core move
+
+The theory this sits in is transvestment, a term Dmytri Kleiner and Baruch Gottlieb coined for value moved out of the system that produced it and into commons it can no longer be withdrawn from, developed further since by Michael Haupt. They were writing about where value ends up, and the design question I am working on is what has to be true of the instrument for the crossing to hold in one direction when the money is lent and not given. Here the money comes back with its coupon on a four-year term, and the building does not, because the lock sits in the deed and in the cooperative's own statutes, where it does not depend on anyone's continuing good intentions.
+
+That placement follows the argument David Bollier and Silke Helfrich make in Free, Fair and Alive, that property's working habit is the right to exclude and the right to sell, so a commons has to hold wealth in a form where no single party can alienate it, a future board of the cooperative included. I worked through how that holds up in Catalan law in an essay on Fundació Emprius written with BlockchainGov, which is where the legal wrappers used here come from.
+
+## How it works
+
+### 01 The subscribers
+
+Tourism operators, foundations and ordinary savers subscribe a participatory title (títol participatiu) under Catalan cooperative law, nominative and restricted in circulation, in units of a thousand euros over four years.
+
+### 02 The issuer
+
+The title is issued through an ethical finance cooperative that already does this, which means the instrument sits inside cooperative law and needs no new licence, no prospectus under the eight million euro exemption, and no registrar.
+
+### 03 The pool
+
+Subscriptions accumulate into a pool that stands funded before any particular window opens, at a fixed rate set by a governance council made up in thirds of the administration, the contributors and the residents. The rate being fixed and council-set, instead of tracking what the funded projects earn, is what keeps the pool outside the Spanish collective investment regime, where the test is whether the investor's return depends on collective results.
+
+### 04 The purchase
+
+A housing cooperative, a tenants' union buying its own building, or a social provider draws on the pool inside the window the law gives it. Residents hold a right of use they cannot capitalise, resale is blocked in the deed, and they repay through an affordable use fee that services the coupon.
+
+### 05 The proof
+
+A steward verifies what was delivered and the pool issues one certificate carrying two attestations that cannot be shown separately, the first recording what was subscribed and when, the second recording the homes secured, with household-years of secure tenure behind the headline figure because a first-loss contribution never fully funds any single flat and attributing flats pro rata would be a fiction.
+
+## The demonstrator
+
+The appetite on the funding side is already demonstrated. Coop57's last participatory title issue raised two million euros in under an hour from around 213 savers, at 2 to 2.25% over four years, and La Borda financed 28% of its build with the same instrument. The Sindicat de Llogateres counts 73 buildings with organised tenants across Catalonia, 39 of them in Barcelona, which is the pipeline this would draw on.
+
+:: €2m | raised by Coop57 in under an hour
+
+:: 213 | savers who subscribed it
+
+:: 73 | buildings with organised tenants, 39 in Barcelona
+
+Two buildings have been taken out of the market this way already, both the hard way. Casa Orsola was bought in February 2025 for 9.2 million euros by the city council with Hàbitat3, after a campaign that reached the national press. Cal Bloke followed in December with seven homes through pre-emption and public financing. One needed public money and a national campaign, the other is seven homes, and neither is a mechanism anybody can run twice.
+
+## Why operators pay in
+
+@@flows
+
+### The capital loop
+
+Operators subscribe, the pool lends into housing that comes off the market permanently, residents repay through use fees, and the subscriber gets principal and coupon back on a four-year term. Sitting in first-loss position, the contribution carries credit at several times its own size, so a modest subscription moves a real building.
+
+### The reputation loop
+
+Subscribing earns the certificate, over three levels, on the mechanic a restaurant guide uses, where the recognition is scarce, awarded by somebody else, and can be taken away. Volume subscribed qualifies a tier and verified delivery confirms it. Operators compete for the level, travellers who care choose the rated ones, and the social licence that follows is worth more in a city arguing about licences than the coupon is.
+
+## Design principles
+
+### Ownership to stewardship
+
+Every building funded is resident-stewarded and locked out of resale in the deed, so the stock of permanently affordable housing only grows.
+
+### A reputation somebody else awards
+
+The certificate is verified by a steward and can be withdrawn, which is what separates it from the impact claims a tourism business can write about itself.
+
+### Counted in homes secured
+
+The only measure is homes taken permanently out of the market, with household-years of secure tenure behind the figure, and the certificate carries both.
+
+## What is published open
+
+The prototype is deployed and settles in euro stablecoin, with the subscription vault, the certificate and the registry of funded buildings verifiable on chain. The parts that matter to anyone outside Barcelona are the agreement schema, the Catalan clause library, the pre-check rules for property law and the verification protocol behind the certificate, and all of those are published under an open licence. Legal templates are normally the private asset of whoever paid for them, which is why no second city has this structure and why every group starts again with its own notary.
+
+## Get involved
+
+The mechanism needs three counterparties, and each one is a different ask.
+
+>> Tourism operators and businesses | Join a founding cohort and help design the certificate you would compete to earn.
+
+>> Housing cooperatives, unions and social providers | Bring a building with a window on it and test the pool against a real clock.
+
+>> Ethical finance, municipalities and foundations | Host the issue, take the administration seat on the governance council, or seed the first-loss position that carries the credit.`,
+    meta: [
+      {
+        label: "Stage",
+        items: [
+          {
+            text: "Working prototype",
+            href: "https://github.com/komma-systems/tourism-to-housing",
+          },
+        ],
+      },
+      { label: "Place", items: [{ text: "Barcelona, Catalonia" }] },
+      { label: "Built at", items: [{ text: "ETHGlobal Mumbai, November 2026" }] },
+      {
+        label: "Presented",
+        items: [
+          {
+            text: "Collaborative Finance Gathering 2025",
+            href: "https://collaborative-finance.net/",
+          },
+          {
+            text: "Collaborative Finance Gathering 2026",
+            href: "https://collaborative-finance.net/",
+          },
+          { text: "KERNEL0X, block 10", href: "https://www.kernel.community/" },
+        ],
+      },
+    ],
     links: [
-      { label: "komma.systems", href: "https://komma.systems", kind: "site" },
+      {
+        label: "github.com/komma-systems/tourism-to-housing",
+        href: "https://github.com/komma-systems/tourism-to-housing",
+        kind: "repo",
+      },
+      {
+        label: "Prototype",
+        href: "https://tourism-to-housing.pages.dev",
+        kind: "site",
+      },
+      {
+        label: "Tourism-to-Housing Impact Fund, Komma",
+        href: "https://www.komma.systems/en/tourism-to-housing",
+        kind: "site",
+      },
+      {
+        label: "Network Sovereignties for Land and Housing Commons",
+        href: "https://soam-essays.vercel.app/essays/03_clara/",
+        kind: "press",
+      },
     ],
     cta: {
       label: "Partner inquiries",
-      href: "mailto:clara@komma.systems?subject=Tourism × Housing pilot — partnership inquiry",
+      href: "mailto:clara@komma.systems?subject=Tourism-to-Housing bond, partnership inquiry",
     },
   },
   {
@@ -136,9 +320,59 @@ export const projects: Project[] = [
     year: 2026,
     place: "Mumbai",
     register: "art",
-    body: "Participatory generative light installation, first in the Ex:Risk series, on permanence and belonging in territories at risk of dispossession. Built with Meld and Kair, and shown at Devcon 8 in Mumbai as part of the Ethereum Foundation Artist Cohort.",
+    body: "Participatory generative light installation, first in the Ex:Risk series, on permanence and belonging in territories at risk of dispossession. Built with Meld and Kair, and shown at Devcon 8 in Mumbai as part of the Infinite Garden Artist Cohort.",
+    detail: `## The series
+
+Ex:Risk is a series of pieces on displacement, each one made where people stand to lose the place they live. The name points at the moment the work is for, ex ante, while the risk is still forming and there is still time to head it off. A record of belonging that exists before displacement threatens a community can protect it; assembled afterwards, it can only mourn. Each piece takes one context and the particular way dispossession is being arranged there, and works through demonstration, participatory recording and installation, so that the question lands in front of the people it concerns while they can still do something with it.
+
+## Dharavi
+
+In Mumbai, displacement turns on who counts as a resident. Dharavi, around six hundred thousand people on some six hundred acres, is being redeveloped, and the scheme promises a resident a flat only if they can prove they lived there before the year 2000, with renters left out of the count altogether. The piece opens the questions underneath that cut-off, which are who issues the proof, what counts as proof that you belong to a place, and what belonging means at all while that is unsettled.
+
+## The piece
+
+We record the voices of people in Dharavi, asking what it means to belong here, and as each voice is gathered the city on screen grows, a settlement built quarter by quarter out of what residents say. The generative system runs on a small set of hard-coded rules that reproduce the way an informal neighbourhood densifies, so the form comes out of the rules and the rules come out of what was said. It keeps building, eroding and rebuilding with no end state we can name, the way Ethereum lays down a base protocol and leaves what grows on top to whoever shows up.
+
+## What it runs on
+
+Recording and processing happen on hardware and software Komma builds in house, anonymously and privately, with Meld as the sensing layer and Kair as the ontology holding what gets recorded, the same pairing behind the citizens' assembly work with two German district administrations. Using it on dispossession tested whether tooling built to hold deliberation can hold testimony, where the consequences of a record being wrong, or being read by the wrong party, are considerably higher.
+
+## Shown
+
+Devcon 8, Mumbai, November 2026, as part of the Infinite Garden Artist Cohort, alongside a talk on programmable cadastral institutions and land rights for informal settlements.
+
+## Credits
+
+>> Concept, art direction, research and software integrations | Clara Gromaches
+
+>> MELD and BRAID, hardware and software | Charlie Fisher and Robert Matijevic (Bravno)
+
+>> Hardware assembly | Maker's Asylum Goa, Sahil Nayak and Swayam Kavlekar
+
+>> Software architecture | Jordi Aulet
+
+>> Facilitation in Dharavi | Reality Gives, and Reality Tours and Travel
+
+>> Voice recording in Dharavi | Boomika Devendran`,
+    commissionedBy: {
+      name: "Ethereum Foundation, Infinite Garden Artist Cohort 2026",
+      href: "https://ethereum.foundation/",
+    },
+    partners: [
+      { name: "Bravno", href: "https://bravno.com/" },
+      { name: "Maker's Asylum Goa", href: "https://makersasylum.com/" },
+      { name: "Reality Gives", href: "https://realitygives.org/" },
+      {
+        name: "Reality Tours and Travel",
+        href: "https://realitytoursandtravel.com/",
+      },
+    ],
     links: [
-      { label: "komma.systems", href: "https://komma.systems", kind: "site" },
+      {
+        label: "Programmable Cadastral Institutions, Devcon 8",
+        href: "https://www.youtube.com/watch?v=06HZ44X_jTs",
+        kind: "video",
+      },
     ],
   },
   {

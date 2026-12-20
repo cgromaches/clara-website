@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import type { Credit as CreditType, Project } from "@/lib/projects";
 import {
   projects,
   getProject,
@@ -8,6 +9,7 @@ import {
   REGISTER_COLOR,
   LINK_KIND_LABEL,
   getProjectGallery,
+  getProjectLogos,
 } from "@/lib/projects";
 
 type PageProps = {
@@ -32,6 +34,7 @@ export default function ProjectPage({ params }: PageProps) {
   if (!p) notFound();
 
   const gallery = getProjectGallery(p.slug);
+  const logos = getProjectLogos(p.slug);
   const visibleLinks = (p.links ?? []).filter((l) => l.kind !== "gallery");
 
   return (
@@ -61,10 +64,40 @@ export default function ProjectPage({ params }: PageProps) {
 
         <h1 className="project-detail__title">{p.title}</h1>
 
-        <p className="project-detail__meta">
-          {p.place}
-          {p.year !== undefined ? ` · ${p.year}` : ""}
-        </p>
+        {!p.meta && (
+          <p className="project-detail__meta">
+            {p.place}
+            {p.year !== undefined ? ` \u00b7 ${p.year}` : ""}
+          </p>
+        )}
+
+        <div className="project-detail__cols">
+          <aside className="project-detail__aside">
+        {p.meta && p.meta.length > 0 && (
+          <dl className="project-detail__credits">
+            {p.meta.map((row) => (
+              <div key={row.label} className="project-detail__credit">
+                <dt className="project-detail__credit-label">{row.label}</dt>
+                <dd className="project-detail__credit-value">
+                  {row.items.map((item) => (
+                    <span key={item.text} className="project-detail__credit-item">
+                      {item.href ? (
+                        <a href={item.href} target="_blank" rel="noreferrer">
+                          {item.text}
+                        </a>
+                      ) : (
+                        item.text
+                      )}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+          </aside>
+
+          <div className="project-detail__main">
 
         {gallery.length > 0 && (
           <div
@@ -99,7 +132,9 @@ export default function ProjectPage({ params }: PageProps) {
           </div>
         )}
 
-        <p className="project-detail__body">{p.body}</p>
+        <div className="project-detail__body">
+          {renderDetail(p.detail ?? p.body)}
+        </div>
 
         {p.cta && (
           <a
@@ -113,6 +148,19 @@ export default function ProjectPage({ params }: PageProps) {
           </a>
         )}
 
+        {p.commissionedBy && (
+          <div className="project-detail__partners">
+            <span className="eyebrow project-detail__partners-label">
+              Commissioned by
+            </span>
+            <ul className="project-detail__partners-list">
+              <li>
+                <Credit credit={p.commissionedBy} />
+              </li>
+            </ul>
+          </div>
+        )}
+
         {p.partners && p.partners.length > 0 && (
           <div className="project-detail__partners">
             <span className="eyebrow project-detail__partners-label">
@@ -120,7 +168,33 @@ export default function ProjectPage({ params }: PageProps) {
             </span>
             <ul className="project-detail__partners-list">
               {p.partners.map((partner) => (
-                <li key={partner}>{partner}</li>
+                <li key={creditName(partner)}>
+                  <Credit credit={partner} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {logos.length > 0 && (
+          <div className="project-detail__logos">
+            <ul className="project-detail__logos-row">
+              {logos.map((logo) => (
+                <li key={logo.src} className="project-detail__logo">
+                  {creditHref(p, logo.name) ? (
+                    <a
+                      href={creditHref(p, logo.name)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={logo.src} alt={logo.name} loading="lazy" />
+                    </a>
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={logo.src} alt={logo.name} loading="lazy" />
+                  )}
+                </li>
               ))}
             </ul>
           </div>
@@ -150,7 +224,209 @@ export default function ProjectPage({ params }: PageProps) {
             </ul>
           </div>
         )}
+          </div>
+        </div>
       </article>
+    </div>
+  );
+}
+
+// Matches a logo file (04-reality-gives.png) to the credited organisation of
+// the same name, so the mark links where the name links.
+function creditHref(p: Project, logoName: string) {
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const credits: CreditType[] = [
+    ...(p.commissionedBy ? [p.commissionedBy] : []),
+    ...(p.partners ?? []),
+  ];
+  const hit = credits.find(
+    (c) => typeof c !== "string" && key(c.name).startsWith(key(logoName)),
+  );
+  return hit && typeof hit !== "string" ? hit.href : undefined;
+}
+
+function creditName(credit: CreditType) {
+  return typeof credit === "string" ? credit : credit.name;
+}
+
+function Credit({ credit }: { credit: CreditType }) {
+  if (typeof credit === "string") return <>{credit}</>;
+  return (
+    <a
+      href={credit.href}
+      target="_blank"
+      rel="noreferrer"
+      className="project-detail__credit-link"
+    >
+      {credit.name}
+    </a>
+  );
+}
+
+type Block =
+  | { kind: "heading"; text: string }
+  | { kind: "step"; num: string; text: string }
+  | { kind: "subheading"; text: string }
+  | { kind: "stats"; items: { value: string; label: string }[] }
+  | { kind: "flows" }
+  | { kind: "asks"; items: { title: string; body: string }[] }
+  | { kind: "lede"; text: string }
+  | { kind: "para"; text: string };
+
+function renderDetail(source: string) {
+  const paras = source
+    .split(/\n\s*\n/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+
+  const blocks: Block[] = [];
+  let seenHeading = false;
+
+  for (const para of paras) {
+    if (para.startsWith("## ")) {
+      seenHeading = true;
+      blocks.push({ kind: "heading", text: para.slice(3) });
+    } else if (para.startsWith("### ")) {
+      const text = para.slice(4);
+      const step = text.match(/^(\d{2})\s+(.*)$/);
+      if (step) blocks.push({ kind: "step", num: step[1], text: step[2] });
+      else blocks.push({ kind: "subheading", text });
+    } else if (para.startsWith(">> ")) {
+      const [title, ...rest] = para.slice(3).split("|");
+      const item = { title: title.trim(), body: rest.join("|").trim() };
+      const prev = blocks[blocks.length - 1];
+      if (prev && prev.kind === "asks") prev.items.push(item);
+      else blocks.push({ kind: "asks", items: [item] });
+    } else if (para === "@@flows") {
+      blocks.push({ kind: "flows" });
+    } else if (para.startsWith(":: ")) {
+      const [value, ...rest] = para.slice(3).split("|");
+      const item = { value: value.trim(), label: rest.join("|").trim() };
+      const last = blocks[blocks.length - 1];
+      if (last && last.kind === "stats") last.items.push(item);
+      else blocks.push({ kind: "stats", items: [item] });
+    } else if (!seenHeading) {
+      blocks.push({ kind: "lede", text: para });
+    } else {
+      blocks.push({ kind: "para", text: para });
+    }
+  }
+
+  return blocks.map((b, i) => {
+    const key = `${b.kind}-${i}`;
+    switch (b.kind) {
+      case "heading":
+        return (
+          <h2 key={key} className="project-detail__heading">
+            {b.text}
+          </h2>
+        );
+      case "step":
+        return (
+          <h3 key={key} className="project-detail__step">
+            <span className="project-detail__step-num">{b.num}</span>
+            <span className="project-detail__step-label">{b.text}</span>
+          </h3>
+        );
+      case "subheading":
+        return (
+          <h3 key={key} className="project-detail__subheading">
+            {b.text}
+          </h3>
+        );
+      case "stats":
+        return (
+          <dl key={key} className="project-detail__stats">
+            {b.items.map((it) => (
+              <div key={it.label} className="project-detail__stat">
+                <dt className="project-detail__stat-value">{it.value}</dt>
+                <dd className="project-detail__stat-label">{it.label}</dd>
+              </div>
+            ))}
+          </dl>
+        );
+      case "asks":
+        return (
+          <div key={key} className="asks">
+            {b.items.map((it) => (
+              <div key={it.title} className="ask">
+                <span className="ask__title">{it.title}</span>
+                <p className="ask__body">{it.body}</p>
+              </div>
+            ))}
+          </div>
+        );
+      case "flows":
+        return <Flows key={key} />;
+      case "lede":
+        return (
+          <p key={key} className="project-detail__lede">
+            {b.text}
+          </p>
+        );
+      default:
+        return <p key={key}>{b.text}</p>;
+    }
+  });
+}
+
+const FLOWS: { title: string; steps: string[]; close: string }[] = [
+  {
+    title: "The capital loop",
+    steps: [
+      "An operator subscribes",
+      "The pool lends to a cooperative",
+      "A building comes off the market",
+      "Residents pay a use fee",
+    ],
+    close: "Principal and coupon return, four years",
+  },
+  {
+    title: "The reputation loop",
+    steps: [
+      "An operator subscribes",
+      "A steward verifies the homes",
+      "The certificate reaches a level",
+      "Travellers choose the rated stays",
+    ],
+    close: "Social licence returns, and permits run smoother",
+  },
+];
+
+function Flows() {
+  return (
+    <div className="flows" role="group" aria-label="The two returns">
+      {FLOWS.map((loop) => (
+        <div key={loop.title} className="flow">
+          <span className="flow__title">{loop.title}</span>
+          {loop.steps.map((step, i) => (
+            <div key={step} className="flow__row">
+              <span className="flow__step">
+                <span className="flow__i" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{step}</span>
+              </span>
+              {i < loop.steps.length - 1 && (
+                <span className="flow__arrow" aria-hidden="true">
+                  &#8595;
+                </span>
+              )}
+            </div>
+          ))}
+          <div className="flow__row">
+            <span className="flow__arrow" aria-hidden="true">
+              &#8630;
+            </span>
+            <span className="flow__step flow__step--return">
+              <span className="flow__i" aria-hidden="true">
+                &#8594;
+              </span>
+              <span>{loop.close}</span>
+            </span>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
