@@ -17,7 +17,7 @@ const talks: WritingItem[] = [
   {
     date: "2026",
     title: "Programmable Cadastral Institutions",
-    kind: "Devcon 8, Mumbai",
+    kind: "Ethereum Foundation Devcon, Mumbai",
     href: "https://youtu.be/06HZ44X_jTs",
   },
   {
