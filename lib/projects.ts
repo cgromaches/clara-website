@@ -723,7 +723,14 @@ Devcon 8, Mumbai, November 2026, as part of the Infinite Garden Artist Cohort, a
     place: "Catalonia",
     register: "housing-commons",
     heroOnly: true,
-    body: "Advising rural municipalities on policy-making for affordable housing, and enabling the co-operatives that deliver it, on municipal land and buildings, with Grupo Integral and Undós Arquitectura. A single engagement across several municipalities.",
+    body: "Advising rural municipalities on policy-making for affordable housing, and enabling the co-operatives that deliver it, on municipal land and buildings.",
+    partners: [
+      "Undós Arquitectura",
+      "Grupo Integral",
+      "Col·lectiu Ronda",
+      "Per viure",
+      "Sostre Cívic",
+    ],
     links: [
       {
         label: "Sant Miquel de Campmajor",

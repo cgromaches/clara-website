@@ -291,15 +291,8 @@ p {
 
 .work__pair {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 48px;
-}
-
-@media (max-width: 720px) {
-  .work__pair {
-    grid-template-columns: 1fr;
-    gap: 56px;
-  }
+  grid-template-columns: 1fr;
+  gap: 56px;
 }
 
 .project--compact {
