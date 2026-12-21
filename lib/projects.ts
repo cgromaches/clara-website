@@ -159,7 +159,7 @@ export const projects: Project[] = [
     place: "Barcelona",
     register: "system-design",
     tags: ["housing-commons", "edge-tech"],
-    body: "A bond that moves tourism revenue into housing bought permanently out of the market. Operators and savers subscribe into a pool that stands funded before a building comes up, a cooperative draws on it to buy inside the window the law gives it, and the subscriber gets principal, coupon and a verified count of the homes delivered. Working prototype, looking for partners in Barcelona.",
+    body: "A bond that moves tourism revenue into housing bought permanently out of the market. Operators and savers subscribe into a pool that stands funded before a building comes up, a cooperative draws on it to buy inside the window the law gives it, and the subscriber gets principal, coupon and a verified count of the homes delivered. Working prototype.",
     detail: `A bond that tourism businesses, foundations and savers can buy, issued as a participatory title under Catalan cooperative law and accumulating into a pool that stands funded before any particular building comes up, to fund social housing for locals. Subscribers get their principal back with interest, and a certificate counting the homes it secured.
 
 ## The problem
