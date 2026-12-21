@@ -318,6 +318,35 @@ The mechanism needs three counterparties, and each one is a different ask.
     },
   },
   {
+    slug: "innover",
+    title: "InnoVER",
+    year: "2026 to 2028",
+    place: "Schleswig-Holstein, Mecklenburg-Vorpommern",
+    register: "edge-tech",
+    tags: ["system-design"],
+    body: "Citizens' assembly recording and sensemaking platform for two rural district administrations in northern Germany, delivered with nextlearning e.V. and funded through the federal WIR! programme. Komma carries the scoping, the data protection work and the design principles for how public speech is recorded, de-identified and reused.",
+    detail: `## The work
+
+InnoVER builds a tool that records a citizens' assembly in the room, de-identifies what was said, and turns it into material an administration can act on. It runs in two rural districts, Herzogtum Lauenburg in Schleswig-Holstein and Ludwigslust-Parchim in Mecklenburg-Vorpommern, as a funded service contract with nextlearning e.V. (Politics for Tomorrow) inside the Landvorteil alliance, where more than fifty research, administrative, business and civil society partners work on how the two districts hold together. The money comes from the German federal research ministry's WIR! programme.
+
+## What it has to protect
+
+Recording residents in a public room produces an archive that can later be read by someone they never spoke to. So the platform holds no biometric speaker identity. Voiceprints and diarisation came out in October 2026, and the system cannot say who said what unless a person chooses to claim a label. De-identification runs before anything is stored and fails closed, so a redaction model that cannot load stops the worker, an inference error drops the job, and a deployment missing its redaction configuration is refused outright. Capture, storage and inference all stay on European infrastructure.`,
+    commissionedBy: {
+      name: "nextlearning e.V. (Politics for Tomorrow)",
+      href: "https://www.politicsfortomorrow.eu/",
+    },
+    partners: [
+      "Landvorteil alliance",
+      { name: "Bravno", href: "https://bravno.com/" },
+    ],
+    links: [
+      { label: "braid.talk", href: "https://braid.talk/", kind: "site" },
+      { label: "innover.kair.is", href: "https://innover.kair.is/", kind: "site" },
+      { label: "komma.systems", href: "https://komma.systems", kind: "site" },
+    ],
+  },
+  {
     slug: "dharavi",
     title: "Ex:Risk Dharavi",
     year: 2026,
@@ -766,6 +795,7 @@ export const HERO_ORDER: string[] = [
   "network-sovereignties",
   "tourism-housing",
   "exclosure",
+  "innover",
   // Art (at the end)
   "dharavi",
 ];
