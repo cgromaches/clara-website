@@ -129,6 +129,7 @@ export const projects: Project[] = [
     year: 2024,
     place: "SOAM Residency, with BlockchainGov",
     register: "system-design",
+    tags: ["housing-commons", "edge-tech"],
     body: "Research essay on network sovereignties as vehicles for land and housing commons, through the case of Catalonia's Fundació Emprius. With BlockchainGov, edited by Sofia Cossar.",
     links: [
       {
@@ -144,6 +145,7 @@ export const projects: Project[] = [
     year: "active",
     place: "Catalonia, Berlin",
     register: "system-design",
+    tags: ["housing-commons"],
     body: "Komma inquiry. Thinking through, with collaborators rooted in different place-based realities, how a protective institutional membrane can hold community arrangements safe inside the larger rules.",
     links: [
       { label: "exclosu.re", href: "https://www.exclosu.re/", kind: "site" },
@@ -156,6 +158,7 @@ export const projects: Project[] = [
     year: "active",
     place: "Barcelona",
     register: "system-design",
+    tags: ["housing-commons", "edge-tech"],
     body: "A bond that moves tourism revenue into housing bought permanently out of the market. Operators and savers subscribe into a pool that stands funded before a building comes up, a cooperative draws on it to buy inside the window the law gives it, and the subscriber gets principal, coupon and a verified count of the homes delivered. Working prototype, looking for partners in Barcelona.",
     detail: `A bond that tourism businesses, foundations and savers can buy, issued as a participatory title under Catalan cooperative law and accumulating into a pool that stands funded before any particular building comes up, to fund social housing for locals. Subscribers get their principal back with interest, and a certificate counting the homes it secured.
 
@@ -320,6 +323,7 @@ The mechanism needs three counterparties, and each one is a different ask.
     year: 2026,
     place: "Mumbai",
     register: "art",
+    tags: ["system-design", "edge-tech"],
     body: "Participatory generative light installation, first in the Ex:Risk series, on permanence and belonging in territories at risk of dispossession. Built with Meld and Kair, and shown at Devcon 8 in Mumbai as part of the Infinite Garden Artist Cohort.",
     detail: `## The series
 
@@ -603,6 +607,7 @@ Devcon 8, Mumbai, November 2026, as part of the Infinite Garden Artist Cohort, a
     year: "WIP",
     place: "Verges, Catalonia",
     register: "regen-architecture",
+    tags: ["art"],
     body: "Single-family rural house, currently in development.",
     partners: ["Auquer i Prats Arquitectures"],
     links: [
