@@ -222,8 +222,9 @@ export default function Home() {
           commons.
         </p>
         <p className="hero__mission">
-          Drawing on years of co-operative incubation, place-based policy,
-          bio-architecture practice and edge technologies.
+          Drawing on years of bio-architecture practice, housing co-operative
+          incubation, place-based social co-operative housing policy, and
+          blockchain and AI startups.
         </p>
       </header>
 
