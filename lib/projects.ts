@@ -150,9 +150,35 @@ export const projects: Project[] = [
     place: "Catalonia, Berlin",
     register: "system-design",
     tags: ["housing-commons"],
-    body: "Komma inquiry. Thinking through, with collaborators rooted in different place-based realities, how a protective institutional membrane can hold community arrangements safe inside the larger rules.",
+    body: "Komma's research programme on how a commons protects itself. An enclosure fences people in so that land, labour and knowledge can be controlled. An exclosure fences a place off so that the people who live with it can govern it on their own terms, using the enclosing system's own instruments to do it.",
+    detail: `An enclosure fences people in so that land, labour and knowledge can be controlled. An exclosure fences a place off so that the people who live with it can govern it on their own terms. The commons that last tend not to escape the system that encloses them. They stay inside it and turn its own instruments, title, ground lease, covenant and code, into a protective membrane around a pocket of autonomy.
+
+## Five conditions
+
+Following Nabben, De Filippi and Schingler (2026), we describe an exclosure through five conditions. It is bounded, with a legal or technical edge separating it from the market around it. It leverages the rules of the enclosing system to set up its own governance. It runs on alternative governance, with members in control and stewardship written into the founding documents. It is embedded in and governed within its local economy, so it is not about escape. And it is defended, through legal, financial and social layers, with technical tools emerging as a fourth.
+
+## When boundaries harden
+
+Conflict sets boundaries between groups by strengthening group consciousness and awareness of separateness, which is Simmel as Coser reads him. Tilly traces the same dynamic to its harder end, where actors on at least one side respond to the boundary being activated by coordinating attacks across it. An exclosure under pressure therefore risks hardening into the closed category it set out to escape, which is why we treat the permeability of the boundary as something to maintain actively.
+
+## Three membranes
+
+We extend that account by treating the membrane as something practised at three scales. The membrane of the body is a group's capacity to sense, regulate and attend together, and the decisions taken there set how hard the boundary becomes and how deeply people are connected. The membrane of the mechanism is the set of legal, financial and digital instruments that give the boundary its form and allow it to be defended. The membrane of the land is the place itself, lived in, worked and governed by the people who hold it in common.
+
+These depend on one another. A sound legal structure fails where the group behind it cannot meet its own tensions, and a well-attuned group stays exposed while its land sits under someone else's title. An exclosure is one practice expressed through three membranes.
+
+## How exclosures spread
+
+The mechanisms that keep land and housing in common tend to stay locked inside the places that invented them, held in founding documents, local custom and the memory of whoever negotiated them. Each community rebuilds its membrane largely alone while the enclosing system learns quickly and at scale.
+
+The proposition is that exclosures can accumulate. When the instruments behind one commons are gathered, described and compared, another place can read them, adapt them to its own law and economy, and write its own experience back into the shared record. One community's mechanism can protect another's commons. EXCLOSURE is the research programme through which that proposition gets tested, and A Tale of Planetary Enclosure is the compendium where the findings accumulate.
+
+## Convenings
+
+The Exclosure residency runs from 23 to 30 January 2027 in Leysin, in the Swiss Alps, by invitation.`,
     links: [
-      { label: "exclosu.re", href: "https://www.exclosu.re/", kind: "site" },
+      { label: "exclosu.re", href: "https://exclosu.re/", kind: "site" },
+      { label: "The theory", href: "https://exclosu.re/theory", kind: "press" },
       { label: "komma.systems", href: "https://komma.systems", kind: "site" },
     ],
   },
