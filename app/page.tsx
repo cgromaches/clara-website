@@ -102,6 +102,12 @@ const research: WritingItem[] = [
 
 const press: WritingItem[] = [
   {
+    date: "2026",
+    title: "The Breakfast Club #1, Cooperative",
+    kind: "Rádio Antecâmara, Lisbon, hosted by Inês Dantas",
+    href: "https://antecamara-galeria.pt/en/the-breakfast-club-cooperative/",
+  },
+  {
     date: "2025",
     title:
       "How Community Ownership Could Solve the Affordability Crisis",
@@ -305,9 +311,8 @@ export default function Home() {
         id="comms"
         aria-labelledby="comms-heading"
       >
-        <span className="eyebrow">Comms</span>
         <h2 className="h2" id="comms-heading">
-          Talks, writing, teaching.
+          Comms
         </h2>
         <CommsGroup label="Talks" items={talks} />
         <CommsGroup label="Workshops" items={workshops} />
