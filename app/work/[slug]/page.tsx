@@ -263,6 +263,18 @@ function Credit({ credit }: { credit: CreditType }) {
   );
 }
 
+// Inline emphasis: *term* becomes <em>, used for Catalan and other
+// non-English terms in the body copy.
+function inline(text: string) {
+  return text.split(/(\*[^*]+\*)/g).map((chunk, i) =>
+    chunk.startsWith("*") && chunk.endsWith("*") && chunk.length > 2 ? (
+      <em key={i}>{chunk.slice(1, -1)}</em>
+    ) : (
+      chunk
+    )
+  );
+}
+
 type Block =
   | { kind: "heading"; text: string }
   | { kind: "step"; num: string; text: string }
@@ -351,7 +363,7 @@ function renderDetail(source: string) {
             {b.items.map((it) => (
               <div key={it.title} className="ask">
                 <span className="ask__title">{it.title}</span>
-                <p className="ask__body">{it.body}</p>
+                <p className="ask__body">{inline(it.body)}</p>
               </div>
             ))}
           </div>
@@ -361,72 +373,138 @@ function renderDetail(source: string) {
       case "lede":
         return (
           <p key={key} className="project-detail__lede">
-            {b.text}
+            {inline(b.text)}
           </p>
         );
       default:
-        return <p key={key}>{b.text}</p>;
+        return <p key={key}>{inline(b.text)}</p>;
     }
   });
 }
 
-const FLOWS: { title: string; steps: string[]; close: string }[] = [
+type Loop = {
+  title: string;
+  steps: string[][];
+  close: string[];
+  closeLabel: string;
+};
+
+const LOOPS = [
   {
     title: "The capital loop",
+    x: 60,
+    arc: "M 60,379 C 14,379 14,87 60,87",
     steps: [
-      "An operator subscribes",
-      "The pool lends to a cooperative",
-      "A building comes off the market",
-      "Residents pay a use fee",
+      ["An operator", "subscribes"],
+      ["The pool lends", "to a cooperative"],
+      ["A building comes", "off the market"],
+      ["Residents pay", "a use fee"],
     ],
-    close: "Principal and coupon return, four years",
+    close: ["Principal and coupon", "return, four years"],
   },
   {
     title: "The reputation loop",
+    x: 330,
+    arc: "M 530,379 C 576,379 576,87 530,87",
     steps: [
-      "An operator subscribes",
-      "A steward verifies the homes",
-      "The certificate reaches a level",
-      "Travellers choose the rated stays",
+      ["An operator", "subscribes"],
+      ["A steward verifies", "the homes"],
+      ["The certificate", "reaches a level"],
+      ["Travellers choose", "the rated stays"],
     ],
-    close: "Social licence returns, and permits run smoother",
+    close: ["Social licence, and", "permits run smoother"],
   },
 ];
 
+const BOX_W = 200;
+const BOX_H = 54;
+const ROWS = [60, 132, 204, 276];
+const CLOSE_Y = 352;
+
 function Flows() {
   return (
-    <div className="flows" role="group" aria-label="The two returns">
-      {FLOWS.map((loop) => (
-        <div key={loop.title} className="flow">
-          <span className="flow__title">{loop.title}</span>
-          {loop.steps.map((step, i) => (
-            <div key={step} className="flow__row">
-              <span className="flow__step">
-                <span className="flow__i" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{step}</span>
-              </span>
-              {i < loop.steps.length - 1 && (
-                <span className="flow__arrow" aria-hidden="true">
-                  &#8595;
-                </span>
-              )}
-            </div>
-          ))}
-          <div className="flow__row">
-            <span className="flow__arrow" aria-hidden="true">
-              &#8630;
-            </span>
-            <span className="flow__step flow__step--return">
-              <span className="flow__i" aria-hidden="true">
-                &#8594;
-              </span>
-              <span>{loop.close}</span>
-            </span>
-          </div>
-        </div>
-      ))}
-    </div>
+    <figure className="flows">
+      <div className="flows__scroll">
+        <svg
+          viewBox="0 0 590 430"
+          className="flows__svg"
+          role="img"
+          aria-label="Two returns run in parallel from one subscription, a capital loop and a reputation loop, each closing back on the operator."
+        >
+          <defs>
+            <marker
+              id="flow-arrow"
+              markerWidth="9"
+              markerHeight="8"
+              refX="7"
+              refY="3"
+              orient="auto"
+              markerUnits="userSpaceOnUse"
+            >
+              <path d="M0,0 L7,3 L0,6" fill="none" strokeWidth="1.2" />
+            </marker>
+          </defs>
+
+          {LOOPS.map((loop) => {
+            const cx = loop.x + BOX_W / 2;
+            return (
+              <g key={loop.title}>
+                <text x={loop.x} y={28} className="flows__caption">
+                  {loop.title}
+                </text>
+
+                {loop.steps.map((lines, i) => (
+                  <g key={lines.join(" ")}>
+                    <rect
+                      x={loop.x}
+                      y={ROWS[i]}
+                      width={BOX_W}
+                      height={BOX_H}
+                      rx="4"
+                      className="flows__box"
+                    />
+                    <text x={cx} y={ROWS[i] + 22} className="flows__label">
+                      {lines[0]}
+                    </text>
+                    <text x={cx} y={ROWS[i] + 39} className="flows__label">
+                      {lines[1]}
+                    </text>
+                    <line
+                      x1={cx}
+                      y1={ROWS[i] + BOX_H}
+                      x2={cx}
+                      y2={(ROWS[i + 1] ?? CLOSE_Y) - 2}
+                      className="flows__line"
+                      markerEnd="url(#flow-arrow)"
+                    />
+                  </g>
+                ))}
+
+                <rect
+                  x={loop.x}
+                  y={CLOSE_Y}
+                  width={BOX_W}
+                  height={BOX_H}
+                  rx="4"
+                  className="flows__box flows__box--close"
+                />
+                <text x={cx} y={CLOSE_Y + 22} className="flows__label flows__label--close">
+                  {loop.close[0]}
+                </text>
+                <text x={cx} y={CLOSE_Y + 39} className="flows__label flows__label--close">
+                  {loop.close[1]}
+                </text>
+
+                <path
+                  d={loop.arc}
+                  className="flows__arc"
+                  markerEnd="url(#flow-arrow)"
+                />
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </figure>
   );
 }

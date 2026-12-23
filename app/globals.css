@@ -622,11 +622,6 @@ p {
   .asks {
     grid-template-columns: 1fr;
   }
-
-  .flows {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
 }
 
 @media (max-width: 900px) {
@@ -662,7 +657,7 @@ p {
   line-height: 0.9;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: var(--earth);
+  color: var(--ink-softer);
   min-width: 2.1ch;
 }
 
@@ -678,9 +673,8 @@ p {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 28px 32px;
   margin: 2em 0 2.4em;
-  padding: 24px 0;
+  padding: 24px 0 0;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
 }
 
 .project-detail__stat-value {
@@ -688,7 +682,7 @@ p {
   line-height: 1;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: var(--earth);
+  color: var(--ink);
   margin-bottom: 10px;
 }
 
@@ -739,69 +733,68 @@ p {
 }
 
 .flows {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px;
   margin: 2em 0 2.6em;
-  padding: 28px 0;
+  padding: 26px 0 0;
   border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
 }
 
-.flow__title {
+.flows__scroll {
+  overflow-x: auto;
+}
+
+.flows__svg {
   display: block;
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--earth);
-}
-
-.flow__row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.flow__step {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
   width: 100%;
-  border: 1px solid var(--rule);
-  background: rgba(26, 24, 21, 0.03);
-  padding: 14px 16px;
-  font-size: 0.9375rem;
-  line-height: 1.4;
+  min-width: 520px;
+  height: auto;
+}
+
+.flows__box {
+  fill: rgba(26, 24, 21, 0.03);
+  stroke: var(--ink);
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+}
+
+.flows__box--close {
+  fill: var(--ink-soft);
+  stroke: var(--ink-soft);
+  stroke-opacity: 1;
+}
+
+.flows__label {
+  fill: var(--ink);
+  font-size: 13.5px;
   font-weight: 500;
+  text-anchor: middle;
 }
 
-.flow__i {
-  flex: none;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--earth);
-}
-
-.flow__step--return .flow__i {
-  color: var(--paper);
-  opacity: 0.75;
-}
-
-.flow__step--return {
-  background: var(--earth);
-  border-color: var(--earth);
-  color: var(--paper);
+.flows__label--close {
+  fill: var(--paper);
   font-weight: 600;
 }
 
-.flow__arrow {
-  font-size: 15px;
-  line-height: 1;
-  color: var(--earth);
-  padding: 6px 0 6px 16px;
+.flows__caption {
+  fill: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.flows__line,
+.flows__arc {
+  fill: none;
+  stroke: var(--ink-softer);
+  stroke-width: 1.2;
+}
+
+.flows__arc {
+  stroke-dasharray: 3 3;
+}
+
+.flows__svg marker path {
+  stroke: var(--ink-softer);
 }
 
 .project-detail__subheading {
@@ -809,7 +802,7 @@ p {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-weight: 600;
-  color: var(--earth);
+  color: var(--ink-soft);
   margin: 2em 0 0.5em;
 }
 
@@ -825,8 +818,8 @@ p {
   gap: 12px;
   margin-bottom: 48px;
   padding: 20px 32px;
-  border: 1px solid var(--earth);
-  background: var(--earth);
+  border: 1px solid var(--ink);
+  background: var(--ink);
   color: var(--paper);
   text-decoration: none;
   font-family: var(--mono);
