@@ -19,6 +19,10 @@ export type ProjectLink = {
 // A credited organisation, optionally linked to its own site.
 export type Credit = string | { name: string; href: string };
 
+export function creditName(credit: Credit) {
+  return typeof credit === "string" ? credit : credit.name;
+}
+
 export type ProjectCta = {
   label: string;
   href: string;

@@ -313,7 +313,7 @@ export default function Home() {
         <CommsGroup label="Workshops" items={workshops} />
         <CommsGroup label="Research" items={research} />
         <CommsGroup label="Press & interviews" items={press} />
-        <CommsGroup label="Teaching" items={teaching} />
+        <CommsGroup label="University teaching" items={teaching} />
       </section>
 
       <footer className="section" id="contact">
