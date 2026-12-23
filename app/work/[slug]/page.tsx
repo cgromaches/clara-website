@@ -13,6 +13,10 @@ import {
   creditName,
 } from "@/lib/projects";
 
+// Slugs whose image belongs on the landing tile only, so the project page runs
+// as text. The landing has its own NO_GALLERY set in app/page.tsx.
+const NO_DETAIL_GALLERY = new Set(["exclosure"]);
+
 type PageProps = {
   params: { slug: string };
 };
@@ -34,7 +38,7 @@ export default function ProjectPage({ params }: PageProps) {
   const p = getProject(params.slug);
   if (!p) notFound();
 
-  const gallery = getProjectGallery(p.slug);
+  const gallery = NO_DETAIL_GALLERY.has(p.slug) ? [] : getProjectGallery(p.slug);
   const logos = getProjectLogos(p.slug);
   const visibleLinks = (p.links ?? []).filter((l) => l.kind !== "gallery");
 
