@@ -176,15 +176,17 @@ Tourism does pay a tax on every night stayed, and since the reform of March 2026
 
 :: €265m | annual turnover, four Gaudí sites
 
-## The windows
+## Existing window opportunities
 
 Catalan law creates windows in which a building can be bought by the people who already live in it, or by a cooperative or social provider acting with them. Each one opens for a fixed period and then closes, and getting through it takes three things at the same time, a community organised enough to decide, a legal structure able to hold the property, and the capital to pay before the building reaches the open market. The organising is usually the part that already exists.
 
-A sale triggers the right of first refusal, dret de tanteig i retracte (the right of first refusal and retraction), held by the administration and extended by the Barcelona ordinance of December 2025, which declared the whole municipal territory a pre-emption area and ceded the right to buy entire buildings to social entities. The holder has two months to answer and silence counts as waiver. The city has acquired around 1,600 homes this way, 329 of them through pre-emption. About 10,000 tourist-flat licences end in November 2028 and the council has said it will not renew them. Across Catalonia 43,077 protected homes lose their qualification by 2030 and pass to the open market. Two more windows open without the law doing anything, since the Sindicat de Llogateres counts 73 buildings with organised tenants, 39 of them in Barcelona, where a landlord can be worn down into selling to the tenants organised against him, and since a fund rotating out of residential reaches the end of its holding period.
+A sale triggers the right of first refusal, *dret de tanteig i retracte* (the right of first refusal and retraction), held by the administration and extended by the Barcelona ordinance of December 2025, which declared the whole municipal territory a pre-emption area and ceded the right to buy entire buildings to social entities. The holder has two months to answer and silence counts as waiver. The city has acquired around 1,600 homes this way, 329 of them through pre-emption. About 10,000 tourist-flat licences end in November 2028 and the council has said it will not renew them. Across Catalonia 43,077 protected homes lose their qualification by 2030 and pass to the open market. Two more windows open without the law doing anything, when a landlord worn down by a rent strike becomes willing to sell to the tenants organised against him, and when a fund rotating out of residential reaches the end of its holding period. The Sindicat de Llogateres counts 73 buildings with organised tenants across Catalonia, 39 of them in Barcelona.
+
+Those last two are the hard ones. Where the right of first refusal applies, the price for a whole residential building cannot exceed the average registered for sales in the neighbourhood, less the estimated cost of rehabilitation. A negotiated sale carries no such ceiling, so the owner holds out for what the market would pay. Casa Orsola went through because the city council paid, and most buildings with organised tenants will not have a council behind them.
 
 The law gives two months. Forming a cooperative, agreeing a price, checking the title and raising several million euros takes considerably longer than two months, so the money has to be standing before the notice arrives.
 
-## The core move
+## Transvestment theory
 
 The theory this sits in is transvestment, a term Dmytri Kleiner and Baruch Gottlieb coined for value moved out of the system that produced it and into commons it can no longer be withdrawn from, developed further since by Michael Haupt. They were writing about where value ends up, and the design question I am working on is what has to be true of the instrument for the crossing to hold in one direction when the money is lent and not given. Here the money comes back with its coupon on a four-year term, and the building does not, because the lock sits in the deed and in the cooperative's own statutes, where it does not depend on anyone's continuing good intentions.
 
@@ -194,7 +196,7 @@ That placement follows the argument David Bollier and Silke Helfrich make in Fre
 
 ### 01 The subscribers
 
-Tourism operators, foundations and ordinary savers subscribe a participatory title (títol participatiu) under Catalan cooperative law, nominative and restricted in circulation, in units of a thousand euros over four years.
+Tourism operators, foundations and ordinary savers subscribe a participatory title (*títol participatiu*) under Catalan cooperative law, nominative and restricted in circulation, in units of a thousand euros over four years.
 
 ### 02 The issuer
 
@@ -212,21 +214,9 @@ A housing cooperative, a tenants' union buying its own building, or a social pro
 
 A steward verifies what was delivered and the pool issues one certificate carrying two attestations that cannot be shown separately, the first recording what was subscribed and when, the second recording the homes secured, with household-years of secure tenure behind the headline figure because a first-loss contribution never fully funds any single flat and attributing flats pro rata would be a fiction.
 
-## The demonstrator
-
-The appetite on the funding side is already demonstrated. Coop57's last participatory title issue raised two million euros in under an hour from around 213 savers, at 2 to 2.25% over four years, and La Borda financed 28% of its build with the same instrument. The Sindicat de Llogateres counts 73 buildings with organised tenants across Catalonia, 39 of them in Barcelona, which is the pipeline this would draw on.
-
-:: €2m | raised by Coop57 in under an hour
-
-:: 213 | savers who subscribed it
-
-:: 73 | buildings with organised tenants, 39 in Barcelona
-
-Two buildings have been taken out of the market this way already, both the hard way. Casa Orsola was bought in February 2025 for 9.2 million euros by the city council with Hàbitat3, after a campaign that reached the national press. Cal Bloke followed in December with seven homes through pre-emption and public financing. One needed public money and a national campaign, the other is seven homes, and neither is a mechanism anybody can run twice.
+@@flows
 
 ## Why operators pay in
-
-@@flows
 
 ### The capital loop
 
@@ -249,6 +239,18 @@ The certificate is verified by a steward and can be withdrawn, which is what sep
 ### Counted in homes secured
 
 The only measure is homes taken permanently out of the market, with household-years of secure tenure behind the figure, and the certificate carries both.
+
+## Barcelona demonstrator
+
+The appetite on the funding side is already demonstrated in Barcelona. Coop57's last participatory title issue raised two million euros in under an hour from around 213 savers, at 2 to 2.25% over four years, and La Borda financed 28% of its build with the same instrument. The Sindicat de Llogateres counts 73 buildings with organised tenants across Catalonia, 39 of them in Barcelona, which is the pipeline this would draw on.
+
+:: €2m | raised by Coop57 in under an hour
+
+:: 213 | savers who subscribed it
+
+:: 28% | of La Borda's build financed this way
+
+Two buildings have been taken out of the market this way already, both the hard way. Casa Orsola was bought in February 2025 for 9.2 million euros by the city council with Hàbitat3, after a campaign that reached the national press. Cal Bloke followed in December with seven homes through pre-emption and public financing. Between them they prove the two halves separately, that savers will lend into cooperative housing at a modest fixed rate and that the legal route to taking a building off the market works. In both cases the money was assembled after the window of opportunity had already opened. For this to work more than once, the funds have to be standing and ready to commit before the next window comes, so that a building can be bought and locked in as social housing inside the time the law allows.
 
 ## Get involved
 
