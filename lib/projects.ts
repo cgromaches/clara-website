@@ -250,10 +250,6 @@ The certificate is verified by a steward and can be withdrawn, which is what sep
 
 The only measure is homes taken permanently out of the market, with household-years of secure tenure behind the figure, and the certificate carries both.
 
-## What is published open
-
-The prototype is deployed and settles in euro stablecoin, with the subscription vault, the certificate and the registry of funded buildings verifiable on chain. The parts that matter to anyone outside Barcelona are the agreement schema, the Catalan clause library, the pre-check rules for property law and the verification protocol behind the certificate, and all of those are published under an open licence. Legal templates are normally the private asset of whoever paid for them, which is why no second city has this structure and why every group starts again with its own notary.
-
 ## Get involved
 
 The mechanism needs three counterparties, and each one is a different ask.
