@@ -10,6 +10,7 @@ import {
   LINK_KIND_LABEL,
   getProjectGallery,
   getProjectLogos,
+  creditName,
 } from "@/lib/projects";
 
 type PageProps = {
@@ -243,10 +244,6 @@ function creditHref(p: Project, logoName: string) {
     (c) => typeof c !== "string" && key(c.name).startsWith(key(logoName)),
   );
   return hit && typeof hit !== "string" ? hit.href : undefined;
-}
-
-function creditName(credit: CreditType) {
-  return typeof credit === "string" ? credit : credit.name;
 }
 
 function Credit({ credit }: { credit: CreditType }) {

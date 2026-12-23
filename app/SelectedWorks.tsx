@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Project } from "@/lib/projects";
+import type { Credit, Project } from "@/lib/projects";
 import {
   type Register,
   REGISTER_LABEL,
@@ -10,6 +10,12 @@ import {
 } from "@/lib/registers";
 
 type Item = Project & { gallery: string[] };
+
+// Local, so this client component keeps a type-only import of lib/projects,
+// which reads the filesystem for project galleries.
+function partnerName(credit: Credit) {
+  return typeof credit === "string" ? credit : credit.name;
+}
 
 export default function SelectedWorks({ items }: { items: Item[] }) {
   // All registers active by default; clicking a tag drops that register.
@@ -68,7 +74,7 @@ export default function SelectedWorks({ items }: { items: Item[] }) {
       {p.partners && p.partners.length > 0 && (
         <p className="project__partners">
           <span className="project__partners-label">Partners</span>{" "}
-          {p.partners.join(", ")}
+          {p.partners.map(partnerName).join(", ")}
         </p>
       )}
       <span className="project__meta">
