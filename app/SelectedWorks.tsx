@@ -17,6 +17,16 @@ function partnerName(credit: Credit) {
   return typeof credit === "string" ? credit : credit.name;
 }
 
+// The landing tile has one credit line, so the commissioner leads it and the
+// partners follow. Names are cut at the first comma, which keeps the tile to
+// the organisation and leaves the programme or cohort to the project page,
+// where the two are separate blocks.
+function credits(p: Project) {
+  return [...(p.commissionedBy ? [p.commissionedBy] : []), ...(p.partners ?? [])]
+    .map(partnerName)
+    .map((name) => name.split(",")[0].trim());
+}
+
 export default function SelectedWorks({ items }: { items: Item[] }) {
   // All registers active by default; clicking a tag drops that register.
   const [dropped, setDropped] = useState<Set<Register>>(new Set());
@@ -71,10 +81,10 @@ export default function SelectedWorks({ items }: { items: Item[] }) {
       </span>
       <h3 className="project__title">{p.title}</h3>
       <p className="project__body">{p.body}</p>
-      {p.partners && p.partners.length > 0 && (
+      {credits(p).length > 0 && (
         <p className="project__partners">
           <span className="project__partners-label">Partners</span>{" "}
-          {p.partners.map(partnerName).join(", ")}
+          {credits(p).join(", ")}
         </p>
       )}
       <span className="project__meta">
