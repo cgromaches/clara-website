@@ -365,6 +365,7 @@ Recording residents in a public room produces an archive that can later be read 
       href: "https://www.politicsfortomorrow.eu/",
     },
     partners: [
+      { name: "Komma", href: "https://komma.systems" },
       "Landvorteil alliance",
       { name: "Bravno", href: "https://bravno.com/" },
     ],
@@ -420,6 +421,7 @@ Devcon 8, Mumbai, November 2026, as part of the Infinite Garden Artist Cohort, a
       href: "https://ethereum.foundation/",
     },
     partners: [
+      { name: "Komma", href: "https://komma.systems" },
       { name: "Bravno", href: "https://bravno.com/" },
       { name: "Maker's Asylum Goa", href: "https://makersasylum.com/" },
       { name: "Reality Gives", href: "https://realitygives.org/" },
