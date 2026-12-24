@@ -232,11 +232,6 @@ export default function Home() {
           incubation, place-based social co-operative housing policy, and
           blockchain and AI startups.
         </p>
-        <p className="hero__mission">
-          Nine years working in tourism on the Costa Brava raised the question
-          I keep working on, which is who captures the wealth a territory
-          generates.
-        </p>
       </header>
 
       <section className="section" aria-labelledby="expertise-heading">
